@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+      table{
+        margin-top: 80px;
+      }
+       
+    </style>
+
+</head>
+<body>
+   {% include 'partials/layouts.html' %}
+    {% block 'content' %}
+
+<div class="container">
+  {% if page_obj %}
+<table class="table table-bordered table-stripped">
+    <tr><th>title</th>
+        <th>original_url</th>
+        <th>short_url</th>
+        <th>added_time</th>
+        <th>action</th>
+    </tr>
+    {% for val in page_obj %}
+    <tr>
+        <td>{{val.title}}</td>
+        <td>{{val.original_url}}</td>
+        <td> <a style="text-decoration: none;" href="{% url 'url_redirect' val.short_url %}" target="_blank"> {{val.short_url}} </a> </td>
+        <td>{{val.added_time}}</td>
+        <td>
+            <a class="btn btn-sm btn-primary" href="{% url 'update' val.id %}">edit</a>
+            <a class="btn btn-sm btn-danger" href="{% url 'delete' val.id %}">delete</a>
+   
+    </td>
+    </tr>
+    {% endfor %}
+
+
+</table>
+
+<nav aria-label="Page navigation example">
+  <ul class="pagination justify-content-center mt-3 sm">
+    {% if page_obj.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page=1">&laquo; First</a>
+      </li>
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">&lsaquo; Prev</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled">
+        <span class="page-link">&laquo; First</span>
+      </li>
+      <li class="page-item disabled">
+        <span class="page-link">&lsaquo; Prev</span>
+      </li>
+    {% endif %}
+
+    {% for page_number in page_obj.paginator.get_elided_page_range %}
+      {% if page_number == page_obj.number %}
+        <li class="page-item active">
+          <span class="page-link">{{ page_number }}</span>
+        </li>
+      {% else %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_number }}">{{ page_number }}</a>
+        </li>
+      {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next &rsaquo;</a>
+      </li>
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last &raquo;</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled">
+        <span class="page-link">Next &rsaquo;</span>
+      </li>
+      <li class="page-item disabled">
+        <span class="page-link">Last &raquo;</span>
+      </li>
+    {% endif %}
+  </ul>
+</nav>
+{% else %}
+<p style="text-align: center; color:black ; font-weight:bold; font-size: 30px; margin-top: 50px; ">add your links..</p>
+<a style="margin-left: 46%; margin-top: 10px;" class="btn btn-md btn-primary" href="{% url 'urlcreate' %}">Add link</a>
+{% endif %}
+</div>
+
+{% endblock %}
+
+
+
+{% include 'partials/footer.html' %}
+</body>
+</html>
